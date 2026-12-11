@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft MFA Setup — Ohlone College</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f6f9 0%, #e9eff4 100%);
+      color: #1b1b1b;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fake subtle browser bar for realism */
+    .topbar {
+      height: 44px;
+      background: #ffffff;
+      border-bottom: 1px solid #e1e5ea;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 14px;
+      font-size: 13px;
+      color: #555;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .urlbar {
+      flex: 1;
+      max-width: 560px;
+      background: #f1f3f6;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lock { color: #1e6b38; font-weight: 700; }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+    }
+    .screen.active { display: block; }
+
+    /* Card Style 1: Sign-in narrow card */
+    .ms-card-narrow {
+      background: #fff;
+      width: 480px;
+      margin: 0 auto;
+      padding: 44px 44px 36px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Card Style 2: Keep your account secure wide wizard */
+    .ms-wizard-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 300;
+      color: #2b2b2b;
+      margin-bottom: 10px;
+    }
+    .ms-wizard-sub {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .ms-card-wide {
+      background: #fff;
+      width: 640px;
+      margin: 0 auto;
+      padding: 36px 40px 28px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e6e6e6;
+      border-radius: 3px;
+    }
+
+    .ms-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #5e5e5e;
+    }
+    .ms-squares {
+      display: grid;
+      grid-template-columns: 10px 10px;
+      gap: 2px;
+    }
+    .ms-squares span { width: 10px; height: 10px; display: block; }
+    .sq1 { background: #f25022; }
+    .sq2 { background: #7fba00; }
+    .sq3 { background: #00a4ef; }
+    .sq4 { background: #ffb900; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #1b1b1b;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 400;
+      color: #323130;
+      margin-bottom: 18px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1b1b1b;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #323130;
+      margin-bottom: 14px;
+    }
+    .link {
+      color: #0067b8;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .email-pill {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin: 18px 0 26px;
+    }
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #27a4f2, #005ba1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 103, 184, 0.25);
+    }
+    .phone-outline {
+      width: 48px;
+      height: 76px;
+      border: 2.5px solid #605e5c;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #605e5c;
+      flex-shrink: 0;
+      background: #fafafa;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 30px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: #0067b8;
+      color: #fff;
+    }
+    .btn-primary:hover, .btn-primary.focused {
+      background: #005a9e;
+      box-shadow: 0 0 0 4px rgba(0, 103, 184, 0.28);
+    }
+    .btn-secondary {
+      background: #e1e1e1;
+      color: #1b1b1b;
+    }
+    .btn.clicked {
+      transform: scale(0.95);
+    }
+
+    .qr-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      border: 2px solid #e1e5ea;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .qr-wrap.highlight {
+      border-color: #1e6b38;
+      box-shadow: 0 0 0 6px rgba(30, 107, 56, 0.18);
+    }
+    .qr-box {
+      width: 170px;
+      height: 170px;
+      display: grid;
+      grid-template-columns: repeat(17, 1fr);
+      grid-template-rows: repeat(17, 1fr);
+      gap: 0;
+      background: #fff;
+      padding: 6px;
+    }
+    .qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #605e5c;
+      border: 1px solid #d1d5db;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .number-match-box {
+      margin: 22px auto 18px;
+      width: 112px;
+      height: 92px;
+      border: 3px solid #0067b8;
+      border-radius: 10px;
+      background: #f0f7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 700;
+      color: #005a9e;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 20px rgba(0, 103, 184, 0.15);
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #e8f5ec;
+      color: #1e6b38;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      margin: 12px 0 18px;
+    }
+
+    /* Animated Playwright Cursor */
+    #cursor {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-4px, -4px);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+    }
+    #cursor.visible { opacity: 1; }
+    #ripple {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #1e6b38;
+      background: rgba(30, 107, 56, 0.22);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+    }
+    #ripple.pop {
+      animation: ripplePop 0.45s ease-out;
+    }
+    @keyframes ripplePop {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="urlbar">
+      <span class="lock">🔒</span>
+      <span id="url-text">https://login.microsoftonline.com/common/oauth2/authorize — office.com</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- Screen 1: More information required -->
+    <section id="screen-more-info" class="screen active">
+      <div class="ms-card-narrow">
+        <div class="ms-logo">
+          <div class="ms-squares"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+          Microsoft
+        </div>
+        <div class="email-pill">jstudent@student.ohlone.edu</div>
+        <h1>More information required</h1>
+        <p>Your organization needs more information to keep your account secure</p>
+        <div><a class="link" href="#">Use a different account</a></div>
+        <div><a class="link" href="#">Learn more</a></div>
+        <div class="actions">
+          <button id="btn-more-info-next" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Start by getting the app -->
+    <section id="screen-get-app" class="screen">
+      <div class="ms-wizard-title">Keep your account secure</div>
+      <div class="ms-wizard-sub">Your organization requires you to set up the following methods of proving who you are.</div>
+      <div class="ms-card-wide">
+        <h2>Microsoft Authenticator</h2>
+        <div class="row">
+          <div class="app-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" fill="#fff" fill-opacity="0.95"/>
+              <circle cx="12" cy="10" r="2.3" fill="#0067b8"/>
+              <path d="M8.5 16c.5-2 2-3 3.5-3s3 1 3.5 3" stroke="#0067b8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Start by getting the app</h3>
+            <p>On your phone, install the Microsoft Authenticator app from the Apple App Store or Google Play Store.</p>
+            <p>After you install the Microsoft Authenticator app on your device, choose "Next".</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-get-app-next" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Set up your account -->
+    <section id="screen-setup-acct" class="screen">
+      <div class="ms-wizard-title">Keep your account secure</div>
+      <div class="ms-wizard-sub">Your organization requires you to set up the following methods of proving who you are.</div>
+      <div class="ms-card-wide">
+        <h2>Microsoft Authenticator</h2>
+        <div class="row">
+          <div class="phone-outline">Allow<br/>Push</div>
+          <div>
+            <h3>Set up your account</h3>
+            <p>If prompted, allow notifications. Then add an account, and select "Work or school".</p>
+            <p style="color:#1e6b38; font-weight:600;">Tip: Keep push notifications enabled so Ohlone MFA setup succeeds.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary">Back</button>
+          <button id="btn-setup-acct-next" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Scan the QR code -->
+    <section id="screen-qr" class="screen">
+      <div class="ms-wizard-title">Keep your account secure</div>
+      <div class="ms-wizard-sub">Pause here and open Microsoft Authenticator on your phone</div>
+      <div class="ms-card-wide">
+        <h2>Microsoft Authenticator — Scan the QR code</h2>
+        <p>Use the Microsoft Authenticator app to scan the QR code. This will connect the Microsoft Authenticator app with your Ohlone account.</p>
+        <p>After you scan the QR code, choose "Next".</p>
+        <div style="margin: 14px 0 10px;">
+          <div id="qr-container" class="qr-wrap">
+            <div id="qr-grid" class="qr-box"></div>
+            <div class="qr-caption">Can't scan image?</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary">Back</button>
+          <button id="btn-qr-next" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Approve sign in request (2-digit number match) -->
+    <section id="screen-approve" class="screen">
+      <div class="ms-card-narrow">
+        <div class="ms-logo">
+          <div class="ms-squares"><span class="sq1"></span><span class="sq2"></span><span class="sq3"></span><span class="sq4"></span></div>
+          Microsoft
+        </div>
+        <div class="email-pill">jstudent@student.ohlone.edu</div>
+        <h1>Approve sign in request</h1>
+        <p>Open your Microsoft Authenticator app and enter the number shown below to sign in.</p>
+        <div class="number-match-box" id="match-number">13</div>
+        <p style="font-size:13px; color:#555; text-align:center;">Waiting for approval from your mobile device…</p>
+      </div>
+    </section>
+
+    <!-- Screen 6: Success! -->
+    <section id="screen-success" class="screen">
+      <div class="ms-wizard-title">Keep your account secure</div>
+      <div class="ms-card-wide">
+        <h2 style="font-size:30px; color:#1e6b38; font-weight:600; margin-bottom:10px;">Success!</h2>
+        <p>Great job! You have successfully set up your security info. Choose "Done" to continue signing in.</p>
+        <div class="success-badge">
+          ✓ Default sign-in method: Microsoft Authenticator — Ohlone College
+        </div>
+        <div class="actions">
+          <button id="btn-done" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Visual Cursor Overlay -->
+  <svg id="cursor" viewBox="0 0 24 24" fill="none">
+    <path d="M4 2L20 12L12.5 13.8L9.5 21L4 2Z" fill="#111827" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+  <div id="ripple"></div>
+
+  <script>
+    // Deterministic clean QR pattern (non-functional visual placeholder)
+    (function buildQr() {
+      const grid = document.getElementById('qr-grid');
+      const size = 17;
+      const isFinder = (r, c) => {
+        const inBox = (br, bc) => r >= br && r < br + 5 && c >= bc && c < bc + 5;
+        const border = (br, bc) => {
+          const dr = r - br, dc = c - bc;
+          return dr === 0 || dr === 4 || dc === 0 || dc === 4 || (dr === 2 && dc === 2);
+        };
+        if (inBox(0, 0)) return border(0, 0);
+        if (inBox(0, size - 5)) return border(0, size - 5);
+        if (inBox(size - 5, 0)) return border(size - 5, 0);
+        return null;
+      };
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = document.createElement('div');
+          const f = isFinder(r, c);
+          let dark = false;
+          if (f !== null) {
+            dark = f;
+          } else {
+            dark = ((r * 7 + c * 13 + r * c) % 5) < 2;
+          }
+          cell.style.background = dark ? '#111111' : '#ffffff';
+          grid.appendChild(cell);
+        }
+      }
+    })();
+
+    const urlMap = {
+      'screen-more-info': 'https://login.microsoftonline.com — More information required',
+      'screen-get-app': 'https://mysignins.microsoft.com/security-info — Keep your account secure',
+      'screen-setup-acct': 'https://mysignins.microsoft.com/security-info — Set up your account',
+      'screen-qr': 'https://mysignins.microsoft.com/security-info — Scan the QR code',
+      'screen-approve': 'https://login.microsoftonline.com — Approve sign in request',
+      'screen-success': 'https://mysignins.microsoft.com/security-info — Success!'
+    };
+
+    window.showScreen = (id) => {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      if (urlMap[id]) document.getElementById('url-text').textContent = urlMap[id];
+    };
+
+    window.moveCursorTo = (selector) => {
+      const target = document.querySelector(selector);
+      const cursor = document.getElementById('cursor');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      cursor.classList.add('visible');
+      cursor.style.left = `${rect.left + rect.width * 0.52}px`;
+      cursor.style.top = `${rect.top + rect.height * 0.55}px`;
+      target.classList.add('focused');
+    };
+
+    window.clickAt = (selector) => {
+      const target = document.querySelector(selector);
+      const ripple = document.getElementById('ripple');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      ripple.style.left = `${rect.left + rect.width * 0.52}px`;
+      ripple.style.top = `${rect.top + rect.height * 0.55}px`;
+      ripple.classList.remove('pop');
+      void ripple.offsetWidth;
+      ripple.classList.add('pop');
+      target.classList.add('clicked');
+      setTimeout(() => target.classList.remove('clicked'), 180);
+    };
+
+    window.highlightQr = () => {
+      document.getElementById('qr-container')?.classList.add('highlight');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "it-training-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agentic IT training video pipeline combining Gemini Omni, Gemini TTS, Playwright screen recording, Remotion, and FFmpeg.",
+  "scripts": {
+    "record": "node scripts/record-walkthrough.mjs",
+    "omni": "node scripts/generate-omni-intro.mjs",
+    "tts": "node scripts/generate-narration.mjs",
+    "render": "npx remotion render remotion/index.ts OhloneMfaTraining out/ohlone-mfa-raw.mp4 --codec=h264",
+    "build:video": "node scripts/build-video.mjs",
+    "build:video:fallback": "node scripts/build-video.mjs --allow-fallback",
+    "studio": "npx remotion studio remotion/index.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/media-utils": "^4.0.0",
+    "dotenv": "^16.4.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "playwright": "^1.49.0",
+    "typescript": "^5.7.0"
+  }
+}

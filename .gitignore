@@ -1,0 +1,8 @@
+node_modules/
+.env
+out/
+public/assets/recordings/
+public/assets/narration/
+public/assets/omni-intro.mp4
+public/captions/
+.DS_Store
