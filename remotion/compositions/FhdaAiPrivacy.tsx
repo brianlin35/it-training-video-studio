@@ -358,21 +358,6 @@ const HookScene: React.FC<{ scene: FhdaScene; manifest: FhdaManifest }> = ({ sce
         <div style={{ fontSize: 31, color: '#E2E8F0', maxWidth: 980, lineHeight: 1.4 }}>
           {manifest.subtitle}
         </div>
-
-        <div
-          style={{
-            marginTop: 34,
-            padding: '9px 22px',
-            borderRadius: 999,
-            background: 'rgba(65, 117, 113, 0.28)',
-            border: `1px solid ${FHDA.tealLight}`,
-            color: '#E2F3F0',
-            fontSize: 16,
-            fontWeight: 600,
-          }}
-        >
-          Visuals: {manifest.videoEngineUsed} • Voice: {manifest.ttsEngineUsed} • Source: ets.fhda.edu
-        </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -1022,7 +1007,7 @@ const LiveGuideScene: React.FC<{ scene: FhdaScene; progress: number }> = ({ scen
           videoSrc="assets/fhda/fhda-portal.mp4"
           width={1360}
           height={765}
-          badge="Live Capture: ets.fhda.edu/cybersecurity/04_data-use.html"
+          badge="ets.fhda.edu/cybersecurity/04_data-use.html"
         />
       </div>
     </AbsoluteFill>
