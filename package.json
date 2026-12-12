@@ -8,6 +8,9 @@
     "omni": "node scripts/generate-omni-intro.mjs",
     "tts": "node scripts/generate-narration.mjs",
     "render": "npx remotion render remotion/index.ts OhloneMfaTraining out/ohlone-mfa-raw.mp4 --codec=h264",
+    "record:fhda": "node scripts/record-fhda-privacy.mjs",
+    "media:fhda": "node scripts/generate-fhda-media.mjs",
+    "render:fhda": "npx remotion render remotion/index.ts FhdaAiPrivacy out/fhda-ai-privacy-raw.mp4 --codec=h264 --crf=18",
     "build:video": "node scripts/build-video.mjs",
     "build:video:fallback": "node scripts/build-video.mjs --allow-fallback",
     "studio": "npx remotion studio remotion/index.ts"

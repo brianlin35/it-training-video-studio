@@ -1,0 +1,94 @@
+{
+  "id": "fhda-ai-privacy",
+  "title": "Safely Using Data with AI",
+  "subtitle": "A Traffic-Light Guide for Faculty & Staff",
+  "institution": "Foothill–De Anza Community College District",
+  "unit": "Educational Technology Services",
+  "sourceDocument": {
+    "title": "Safely Using Data with AI (ETAC Presentation, Oct 14, 2026)",
+    "url": "https://ets.fhda.edu/cybersecurity/04_data-use.html",
+    "cybersecurityHome": "https://ets.fhda.edu/cybersecurity/",
+    "reportUrl": "https://ets.fhda.edu/cybersecurity/02_report.html"
+  },
+  "support": {
+    "website": "ets.fhda.edu/cybersecurity/04_data-use.html",
+    "reportSite": "ets.fhda.edu/cybersecurity/02_report.html",
+    "phone": "(408) 864-8324",
+    "hours": "Mon–Fri, 7:30 a.m. – 4:30 p.m."
+  },
+  "omniClips": [
+    {
+      "id": "fhda-omni-hook",
+      "file": "assets/fhda/omni-hook.mp4",
+      "prompt": "Sleek modern educational motion graphics background for a California college AI data privacy awareness video: flowing translucent shoreline teal and warm amber gold light ribbons converging smoothly around a luminous minimalist glass shield over a deep charcoal slate studio backdrop, soft cinematic bokeh, calm slow camera glide, no text, no letters, no numbers, no logos."
+    },
+    {
+      "id": "fhda-omni-tiers",
+      "file": "assets/fhda/omni-tiers.mp4",
+      "prompt": "Minimalist abstract 3D motion background in a sleek dark architectural studio: three parallel glowing translucent light pathways in muted crimson, warm amber gold, and shoreline teal gliding smoothly forward with soft reflections and subtle depth of field, calm corporate presentation aesthetic, no text, no letters, no numbers, no logos."
+    },
+    {
+      "id": "fhda-omni-stop",
+      "file": "assets/fhda/omni-stop.mp4",
+      "prompt": "Dramatic minimalist cybersecurity motion background in a deep dark charcoal studio: a glowing crimson red geometric security barrier pulsing softly as abstract golden light particles gently deflect away from a sleek dark vault silhouette, clean cinematic lighting, smooth slow motion, no text, no letters, no numbers, no logos."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-hook",
+      "label": "AI Data Privacy",
+      "headline": "Safely Using Data with AI",
+      "subheadline": "A traffic-light guide for Foothill–De Anza faculty and staff",
+      "visualType": "omni-hook",
+      "narration": "AI tools are quickly becoming part of everyday work across Foothill-De Anza. Before you paste college information into an AI chat, here is a quick traffic-light guide to keeping student and employee data safe."
+    },
+    {
+      "id": "02-three-tiers",
+      "label": "Know Your AI Tools",
+      "headline": "Three Tiers of AI Privacy",
+      "subheadline": "Free Public AI vs. Personal Paid AI vs. FHDA Enterprise Gemini",
+      "visualType": "three-tiers",
+      "narration": "Not all AI tools protect data the same way. We sort them into three tiers: free public tools, your personal paid accounts like ChatGPT or Claude, and our district's Enterprise Gemini when signed in with your FHDA account."
+    },
+    {
+      "id": "03-everyday-data",
+      "label": "Everyday College Work",
+      "headline": "Public Info, Drafts & Research",
+      "subheadline": "Check privacy settings whenever you see a gold Caution light",
+      "visualType": "matrix-everyday",
+      "narration": "For public information like published syllabi, all three tiers are appropriate. For non-sensitive drafts with no personal data, use caution on free tools and check privacy settings first. For unpublished research or grants, do not use free AI, use caution on personal paid tools, or use FHDA Enterprise Gemini."
+    },
+    {
+      "id": "04-ferpa-hr",
+      "label": "Protected Campus Records",
+      "headline": "Student (FERPA) & HR Data",
+      "subheadline": "Never enter student or personnel records into public or personal AI",
+      "visualType": "matrix-protected",
+      "narration": "Student records protected by FERPA, including grades, student IDs, and accommodations, must never go into public or personal paid AI accounts. The same applies to HR and personnel files like evaluations, salaries, and hiring records. Use only FHDA Enterprise Gemini, and avoid entering personally identifiable information."
+    },
+    {
+      "id": "05-golden-rule",
+      "label": "Universal Red Light",
+      "headline": "One Rule for Every AI Tool",
+      "subheadline": "Never enter passwords, SSNs, or bank info into any AI",
+      "visualType": "golden-rule",
+      "narration": "And one rule applies to every single tool, including Enterprise Gemini: never enter passwords, Social Security numbers, or bank information into any AI tool, for any reason."
+    },
+    {
+      "id": "06-live-guide",
+      "label": "Quick Reference",
+      "headline": "Bookmark the Traffic-Light Guide",
+      "subheadline": "ets.fhda.edu/cybersecurity/04_data-use.html",
+      "visualType": "live-portal",
+      "narration": "Whenever you are unsure where a document belongs, you can check the full traffic-light guide anytime on the ETS Cybersecurity website."
+    },
+    {
+      "id": "07-outro",
+      "label": "FHDA ETS Cybersecurity",
+      "headline": "Questions or Security Concerns?",
+      "subheadline": "We are here to help protect district accounts and data",
+      "visualType": "outro",
+      "narration": "Smart everyday choices keep our campus community safe. If you ever have questions or need to report a concern, call the ETS Help Desk at 408, 864, 8324, or visit e t s dot f h d a dot e d u slash cybersecurity."
+    }
+  ]
+}
