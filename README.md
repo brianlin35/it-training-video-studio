@@ -35,7 +35,7 @@ Install these three standard tools if you don't already have them:
 
 ### 2. Clone & Run Setup
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/brianlin35/it-training-video-studio.git
 cd it-training-video-studio
 npm run setup
 ```
