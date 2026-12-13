@@ -3,6 +3,8 @@ node_modules/
 out/
 public/assets/recordings/
 public/assets/narration/
+public/assets/fhda/
 public/assets/omni-intro.mp4
+public/assets/omni-meta.json
 public/captions/
 .DS_Store

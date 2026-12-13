@@ -1,9 +1,16 @@
 {
   "name": "it-training-video-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Agentic IT training video pipeline combining Gemini Omni, Gemini TTS, Playwright screen recording, Remotion, and FFmpeg.",
+  "description": "Agentic IT & cybersecurity training video studio combining Google Antigravity, Gemini Omni, Gemini TTS, Playwright, Remotion, and FFmpeg.",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "studio": "npx remotion studio remotion/index.ts",
+    "build:ohlone": "node scripts/build-video.mjs",
+    "build:ohlone:fallback": "node scripts/build-video.mjs --allow-fallback",
+    "build:fhda": "node scripts/build-fhda.mjs",
+    "build:fhda:fast": "node scripts/build-fhda.mjs --skip-record --skip-omni",
     "record": "node scripts/record-walkthrough.mjs",
     "omni": "node scripts/generate-omni-intro.mjs",
     "tts": "node scripts/generate-narration.mjs",
@@ -11,15 +18,14 @@
     "record:fhda": "node scripts/record-fhda-privacy.mjs",
     "media:fhda": "node scripts/generate-fhda-media.mjs",
     "render:fhda": "npx remotion render remotion/index.ts FhdaAiPrivacy out/fhda-ai-privacy-raw.mp4 --codec=h264 --crf=18",
-    "build:video": "node scripts/build-video.mjs",
-    "build:video:fallback": "node scripts/build-video.mjs --allow-fallback",
-    "studio": "npx remotion studio remotion/index.ts"
+    "qr": "node scripts/generate-qr.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
     "@remotion/cli": "^4.0.0",
     "@remotion/media-utils": "^4.0.0",
     "dotenv": "^16.4.5",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.0"
