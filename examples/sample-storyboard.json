@@ -1,0 +1,49 @@
+{
+  "id": "sample-topic",
+  "title": "Sample IT Awareness Training",
+  "subtitle": "Short, actionable guidance for faculty and staff",
+  "institution": "Your Organization Name",
+  "unit": "Information Technology Services",
+  "sourceDocument": {
+    "title": "Official IT Policy or Help Guide",
+    "url": "https://example.edu/it/guide"
+  },
+  "support": {
+    "website": "example.edu/it",
+    "phone": "(555) 123-4567",
+    "hours": "Mon-Fri, 8:00 a.m. - 5:00 p.m."
+  },
+  "omniClips": [
+    {
+      "id": "sample-omni-intro",
+      "file": "assets/sample/omni-intro.mp4",
+      "prompt": "Minimalist modern motion graphics background for a cybersecurity training video: glowing abstract teal and warm gold light waves forming a subtle shield silhouette over a deep dark slate backdrop, smooth slow camera glide, no text, no letters, no numbers, no logos."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-intro",
+      "label": "Overview",
+      "headline": "Why This Matters",
+      "subheadline": "Keep campus accounts and data protected",
+      "visualType": "omni-hook",
+      "narration": "Keeping your campus account secure takes just a few simple habits. Here is what to watch for and what to do if something looks suspicious."
+    },
+    {
+      "id": "02-live-guide",
+      "label": "Official Guide",
+      "headline": "Where to Find Help",
+      "subheadline": "example.edu/it",
+      "visualType": "live-portal",
+      "narration": "You can always review the latest instructions and report a concern anytime on the IT Services website."
+    },
+    {
+      "id": "03-outro",
+      "label": "IT Support",
+      "headline": "Need Assistance?",
+      "subheadline": "Contact the IT Help Desk anytime",
+      "visualType": "outro",
+      "narration": "If you have questions or think you clicked a suspicious link, reach out to the IT Help Desk right away."
+    }
+  ]
+}
