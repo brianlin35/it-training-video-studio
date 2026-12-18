@@ -1,16 +1,20 @@
 # IT Training Video Studio
 
-An agentic **"AI Director" (Video-as-Code)** studio for creating accurate, repeatable, WCAG-accessible IT and cybersecurity training videos on the **Google Gemini stack**.
+An agentic **"AI Director" (Video-as-Code)** studio for creating engaging, cinematic, WCAG-accessible IT and cybersecurity training videos on the **Google Gemini stack**.
 
-Instead of relying on a single generative video prompt (which is limited to short clips and hallucinates UI text or QR codes), an AI agent in **Google Antigravity** (or Claude) acts as a director, coordinating reusable scripts:
+Instead of relying on either a single 10-second AI clip (which hallucinates UI text and QR codes) or a dry PowerPoint-style slide deck, an AI agent in **Google Antigravity** (or Claude) acts as a film director, combining:
 
 | Role | Tool | What It Handles |
 | :--- | :--- | :--- |
-| **Director / Orchestrator** | **Google Antigravity** *(or Claude)* | Reads official IT docs, writes storyboards, runs scripts, and inspects output frames |
-| **Cinematic Background Clips** | **Gemini Omni (`gemini-omni-1.2-flash`)** | 10-second abstract intros, conceptual motion backgrounds, and visual transitions |
-| **Studio Voiceover** | **Gemini TTS (`gemini-3.8-flash-tts`)** | Consistent, natural narration + exact timing manifest |
-| **Live Web & UI Capture** | **Playwright** | Deterministic 1080p browser and mobile walkthrough recordings |
-| **Editing, Graphics & Captions** | **Remotion + FFmpeg** | Branded titles, animated tables, logos, scannable QR codes, loudness normalization, and embedded `.vtt`/`.srt` captions |
+| **Director / Orchestrator** | **Google Antigravity** *(or Claude)* | Reads official docs, writes a cinematic shot list & visual style bible, runs scripts, and visually QAs every scene |
+| **Live-Action & Conceptual Scenes** | **Gemini Omni (`gemini-omni-1.2-flash`)** | 10-second acted human scenario clips (students, faculty, staff in real campus settings) + subtle native ambient audio |
+| **Studio Voiceover** | **Gemini TTS (`gemini-3.8-flash-tts`)** | Consistent, warm narration + exact timing manifest |
+| **Live Web & UI Capture** | **Playwright** | Deterministic 1080p browser/mobile recordings whenever exact portals or clicks must be shown |
+| **Broadcast Overlays & Captions** | **Remotion + FFmpeg** | Minimal documentary lower-thirds, micro-callouts, logos, scannable QR codes, loudness normalization, and embedded `.vtt`/`.srt` captions |
+
+### Two Built-In Video Modes
+1. **Cinematic Story-First Mode *(Default for awareness, phishing, privacy, policies)*:** 75–85% full-bleed live-action Gemini Omni human scenes + sleek broadcast lower-thirds (`CinematicStory` + `CinemaOverlays`)—no PowerPoint header bars or bullet walls.
+2. **UI Walkthrough Mode *(For step-by-step software tutorials like MFA, Canvas, MyPortal)*:** Playwright desktop/mobile screen captures paired with Gemini Omni human hooks and synced step callouts.
 
 ---
 
@@ -31,25 +35,34 @@ npm run setup
 
 ### 2. Add Your Gemini API Key to `.env`
 1. Create a key at [Google AI Studio → API Keys](https://aistudio.google.com/apikey).
-2. **Important for Gemini Omni video clips:** Enable **Pay-as-you-go billing** on that AI Studio project (`gemini-omni-1.2-flash` has `Free Tier limit: 0`). Setting a **\$5–\$10 budget alert** covers dozens of short training videos.
+2. **Important for Gemini Omni video clips:** Enable **Pay-as-you-go billing** on that AI Studio project (`gemini-omni-1.2-flash` has `Free Tier limit: 0`). A **\$5–\$10 budget alert** covers dozens of short training videos.
 3. Paste your key into `.env`:
    ```env
    GEMINI_API_KEY=your_key_here
    ```
 4. Verify everything is green: `npm run doctor`
 
-### 3. Prompt the Agent to Generate a Training Video
-Open the folder in Antigravity and prompt naturally:
-> *"Using our training video skill, create a 60-second awareness video based on `https://...` with matching college branding, a Gemini Omni intro, and a scannable QR code on the closing card."*
+### 3. Build a Cinematic Training Video
+Open this folder in Antigravity and prompt naturally:
+> *"Using our `create-training-video` skill, create a 75-second story-first awareness video based on `https://...` with realistic acted campus scenes in Gemini Omni, minimal broadcast lower-thirds, and a scannable QR code on the outro."*
+
+Or run the reusable CLI directly against any storyboard JSON:
+```bash
+# Full build (parallel Gemini Omni clips + Gemini 3.8 TTS + 1080p render + FFmpeg captions)
+npm run build:story -- --storyboard docs/sources/my-topic-storyboard.json --keep-ambient
+
+# Fast iteration on overlays/timing (reuses existing Omni clips & TTS)
+npm run build:story -- --storyboard docs/sources/my-topic-storyboard.json --reuse-omni --reuse-tts
+```
 
 ---
 
-## How the Repository Is Organized
-- **`GEMINI.md`** *(+ `CLAUDE.md`)* — Always-on rulebook: never fake UI text/logos/QR codes with Omni, WCAG caption requirements, auto-setup instructions.
-- **`.agents/skills/create-training-video/SKILL.md`** — Step-by-step Director workflow loaded whenever creating or updating a video.
-- **`examples/sample-storyboard.json`** — Reference JSON schema for storyboards.
-- **`scripts/`** — Reusable automation blocks (Playwright capture, Gemini Omni Interactions API, Gemini 3.8 TTS + captions, scannable QR generator, `setup`/`doctor`).
-- **`remotion/`** — Reusable React video components (`BrowserFrame`, `PhoneFrame`, `QrCodeBadge`, `CaptionsOverlay`, `StepHeader`) and example compositions.
-- **`docs/sources/`** *(local / gitignored)* — Your local PDFs, links, and generated storyboards (stays private, never pushed to GitHub).
-- **`public/brand/`** *(local / gitignored)* — Drop your local logos, mascots, and generated QR codes (`npm run qr`) here for reuse across videos.
+## Repository Structure
+- **`GEMINI.md`** *(+ `CLAUDE.md`)* — Always-on rulebook: story-first cinematic standards, anti-PowerPoint rules, WCAG captions, auto-setup behavior.
+- **`.agents/skills/create-training-video/SKILL.md`** — Step-by-step Director v2 runbook with live-action Omni prompt patterns and visual QA checklist.
+- **`examples/sample-storyboard.json`** — Reference v2 story-first storyboard JSON schema (with `visualStyleBible` and acted campus scenes).
+- **`scripts/generate-story-media.mjs` + `scripts/build-story.mjs`** — Generic reusable CLI engine for any new storyboard (parallel Omni clips + ambient audio extraction + Gemini 3.8 TTS + QR code + 1080p render + FFmpeg loudness & captions).
+- **`remotion/components/CinemaOverlays.tsx` + `remotion/compositions/CinematicStory.tsx`** — Reusable broadcast-style components (`CinemaBackdrop`, `CinemaLowerThird`, `StoryBeatCallout`, `CinemaHudBar`, `QrCodeBadge`, `CaptionsOverlay`).
+- **`docs/sources/`** *(local / gitignored)* — Your local PDFs, links, and generated storyboards (stays private).
+- **`public/brand/`** *(local / gitignored)* — Drop your local logos, mascots, and generated QR codes (`npm run qr`) here.
 - **`out/`** *(local / gitignored)* — Final 1080p `.mp4` videos (with embedded captions), `.vtt` subtitles, and `.txt` transcripts.

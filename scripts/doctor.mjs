@@ -106,7 +106,7 @@ if (!fs.existsSync(envPath)) {
 
 console.log('\n--------------------------------------------------');
 if (failures === 0 && warnings === 0) {
-  console.log('🎉 Everything looks ready! Try: npm run build:fhda  or  npm run build:ohlone\n');
+  console.log('🎉 Everything looks ready! Try: npm run build:story -- --storyboard docs/sources/<topic>-storyboard.json\n');
 } else if (failures === 0) {
   console.log(`✅ Core tools ready (${warnings} optional warning${warnings === 1 ? '' : 's'} above).\n`);
 } else {

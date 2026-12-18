@@ -1,5 +1,6 @@
 import React from 'react';
 import { Composition, staticFile } from 'remotion';
+import { CinematicStory, CinematicStoryManifest } from './compositions/CinematicStory';
 import { FhdaAiPrivacy, FhdaManifest } from './compositions/FhdaAiPrivacy';
 import { OhloneMfaTraining } from './compositions/OhloneMfaTraining';
 import { TimingManifest } from './theme';
@@ -58,9 +59,46 @@ const DEFAULT_FHDA_MANIFEST: FhdaManifest = {
   scenes: [],
 };
 
+const DEFAULT_STORY_MANIFEST: CinematicStoryManifest = {
+  id: 'sample-story',
+  title: 'Cinematic Training Video',
+  subtitle: 'Story-First Awareness Training',
+  institution: 'Your Organization',
+  unit: 'Information Technology Services',
+  fps: 30,
+  width: 1920,
+  height: 1080,
+  totalDurationSec: 45,
+  totalDurationInFrames: 1350,
+  ttsEngineUsed: 'gemini-3.8-flash-tts',
+  videoEngineUsed: 'gemini-omni-1.2-flash',
+  omniClips: {},
+  scenes: [],
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="CinematicStory"
+        component={CinematicStory}
+        durationInFrames={DEFAULT_STORY_MANIFEST.totalDurationInFrames}
+        fps={DEFAULT_STORY_MANIFEST.fps}
+        width={DEFAULT_STORY_MANIFEST.width}
+        height={DEFAULT_STORY_MANIFEST.height}
+        defaultProps={{ manifest: DEFAULT_STORY_MANIFEST }}
+        calculateMetadata={async () => {
+          const res = await fetch(staticFile('captions/active-story-manifest.json'));
+          const manifest: CinematicStoryManifest = await res.json();
+          return {
+            durationInFrames: manifest.totalDurationInFrames,
+            fps: manifest.fps,
+            width: manifest.width,
+            height: manifest.height,
+            props: { manifest },
+          };
+        }}
+      />
       <Composition
         id="OhloneMfaTraining"
         component={OhloneMfaTraining}

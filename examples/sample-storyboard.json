@@ -1,49 +1,125 @@
 {
-  "id": "sample-topic",
-  "title": "Sample IT Awareness Training",
-  "subtitle": "Short, actionable guidance for faculty and staff",
-  "institution": "Your Organization Name",
+  "id": "sample-cyber-story",
+  "title": "Spot the Scam Before You Click",
+  "subtitle": "Everyday Habits That Protect Our Campus Community",
+  "institution": "Your College District",
   "unit": "Information Technology Services",
+  "keepAmbientAudio": true,
+  "palette": {
+    "primary": "#A6192E",
+    "secondary": "#417571",
+    "accent": "#FFC600",
+    "danger": "#EF4444"
+  },
+  "visualStyleBible": "Warm California community college documentary cinematography, bright natural daylight, 35mm lens, shallow depth of field, realistic diverse students and faculty, subtle natural camera motion, grounded everyday campus environments",
   "sourceDocument": {
-    "title": "Official IT Policy or Help Guide",
-    "url": "https://example.edu/it/guide"
+    "title": "Official IT Security Awareness Guide",
+    "url": "https://example.edu/cybersecurity"
   },
   "support": {
-    "website": "example.edu/it",
+    "website": "example.edu/cybersecurity",
     "phone": "(555) 123-4567",
     "hours": "Mon-Fri, 8:00 a.m. - 5:00 p.m."
   },
+  "qrCode": {
+    "url": "https://example.edu/cybersecurity",
+    "file": "brand/sample-qr.png",
+    "label": "Scan for Guide"
+  },
   "omniClips": [
     {
-      "id": "sample-omni-intro",
-      "file": "assets/sample/omni-intro.mp4",
-      "prompt": "Minimalist modern motion graphics background for a cybersecurity training video: glowing abstract teal and warm gold light waves forming a subtle shield silhouette over a deep dark slate backdrop, smooth slow camera glide, no text, no letters, no numbers, no logos."
+      "id": "sample-intro-campus",
+      "file": "assets/sample-cyber-story/omni-intro.mp4",
+      "prompt": "Wide golden-hour tracking shot across a sunny California community college quad as diverse students walk with backpacks and laptops, laughing and chatting in bright natural sunlight, optimistic documentary tone"
+    },
+    {
+      "id": "sample-phish-cafe",
+      "file": "assets/sample-cyber-story/omni-cafe.mp4",
+      "prompt": "A college student sitting at a sunlit outdoor campus cafe table looks down at their smartphone, reacts with sudden concern to an urgent message, pauses thoughtfully, shakes their head slightly, and locks the phone screen without tapping, natural shallow depth of field, gentle push-in"
+    },
+    {
+      "id": "sample-office-verify",
+      "file": "assets/sample-cyber-story/omni-office.mp4",
+      "prompt": "A college faculty member in a bright sunlit office leans forward looking skeptically at their laptop, pulls their hand back from the trackpad without clicking, then picks up their desk phone with a calm expression to verify directly, warm natural window light, smooth dolly shot"
+    },
+    {
+      "id": "sample-usb-library",
+      "file": "assets/sample-cyber-story/omni-usb.mp4",
+      "prompt": "A student walking past a sunny modern college library study table spots an unlabeled silver USB flash drive lying alone next to a backpack, pauses for a second with a knowing shake of the head, and keeps walking away without touching it, handheld documentary camera"
     }
   ],
   "scenes": [
     {
-      "id": "01-intro",
-      "label": "Overview",
-      "headline": "Why This Matters",
-      "subheadline": "Keep campus accounts and data protected",
-      "visualType": "omni-hook",
-      "narration": "Keeping your campus account secure takes just a few simple habits. Here is what to watch for and what to do if something looks suspicious."
+      "id": "01-hook",
+      "label": "Campus Security",
+      "headline": "Spot the Scam Before You Click",
+      "subheadline": "Real-world moments that keep our campus safe",
+      "sceneKind": "title",
+      "omniClipId": "sample-intro-campus",
+      "narration": "Most campus security incidents do not start with complex hacking. They start with an everyday moment designed to catch you off guard."
     },
     {
-      "id": "02-live-guide",
-      "label": "Official Guide",
-      "headline": "Where to Find Help",
-      "subheadline": "example.edu/it",
-      "visualType": "live-portal",
-      "narration": "You can always review the latest instructions and report a concern anytime on the IT Services website."
+      "id": "02-urgent-message",
+      "label": "Red Flag #1",
+      "headline": "Pause When a Message Rushes You",
+      "subheadline": "Urgency and fear are classic phishing tactics",
+      "sceneKind": "story",
+      "omniClipId": "sample-phish-cafe",
+      "callouts": [
+        {
+          "text": "⚠ Urgent threats? Slow down.",
+          "tone": "warn",
+          "position": "top-left",
+          "startSec": 1.5,
+          "endSec": 7.5
+        }
+      ],
+      "narration": "If a text or email tries to scare or rush you into acting right away, pause. Legitimate campus offices will never pressure you into handing over your password."
     },
     {
-      "id": "03-outro",
+      "id": "03-verify-first",
+      "label": "Red Flag #2",
+      "headline": "Verify Unusual Requests Directly",
+      "subheadline": "Check the sender or call using a trusted number",
+      "sceneKind": "story",
+      "omniClipId": "sample-office-verify",
+      "callouts": [
+        {
+          "text": "✓ Verify via a trusted channel",
+          "tone": "success",
+          "position": "top-left",
+          "startSec": 1.8,
+          "endSec": 8.0
+        }
+      ],
+      "narration": "When an unexpected email asks for gift cards, bank changes, or a sensitive attachment, do not click or reply. Reach out through a trusted phone number or official portal first."
+    },
+    {
+      "id": "04-physical-usb",
+      "label": "Beyond Your Inbox",
+      "headline": "Never Plug In a Found USB Drive",
+      "subheadline": "Report lost or suspicious hardware to IT",
+      "sceneKind": "story",
+      "omniClipId": "sample-usb-library",
+      "callouts": [
+        {
+          "text": "⛔ Do not plug it in",
+          "tone": "danger",
+          "position": "top-left",
+          "startSec": 1.5,
+          "endSec": 7.5
+        }
+      ],
+      "narration": "And watch out beyond your inbox too. If you spot an unlabeled USB drive on a library table, leave it alone and never plug it into your laptop."
+    },
+    {
+      "id": "05-outro",
       "label": "IT Support",
-      "headline": "Need Assistance?",
-      "subheadline": "Contact the IT Help Desk anytime",
-      "visualType": "outro",
-      "narration": "If you have questions or think you clicked a suspicious link, reach out to the IT Help Desk right away."
+      "headline": "See Something? Report It Fast",
+      "subheadline": "You will never get in trouble for reporting a suspicious message or device.",
+      "sceneKind": "outro",
+      "omniClipId": "sample-intro-campus",
+      "narration": "When in doubt, stop and report. Scan the QR code for the full guide, or call the IT Help Desk anytime."
     }
   ]
 }

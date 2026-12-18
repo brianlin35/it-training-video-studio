@@ -7,6 +7,8 @@
     "setup": "node scripts/setup.mjs",
     "doctor": "node scripts/doctor.mjs",
     "studio": "npx remotion studio remotion/index.ts",
+    "media:story": "node scripts/generate-story-media.mjs",
+    "build:story": "node scripts/build-story.mjs",
     "build:ohlone": "node scripts/build-video.mjs",
     "build:ohlone:fallback": "node scripts/build-video.mjs --allow-fallback",
     "build:fhda": "node scripts/build-fhda.mjs",

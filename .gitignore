@@ -1,11 +1,7 @@
 node_modules/
 .env
 out/
-public/assets/recordings/
-public/assets/narration/
-public/assets/fhda/
-public/assets/omni-intro.mp4
-public/assets/omni-meta.json
+public/assets/
 public/captions/
 docs/sources/*
 !docs/sources/README.md
